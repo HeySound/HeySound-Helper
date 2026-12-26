@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hans</string>
+	<key>CFBundleDisplayName</key>
+	<string>HeySound Helper</string>
+	<key>CFBundleExecutable</key>
+	<string>HeyBudsHelper</string>
+	<key>CFBundleIconFile</key>
+	<string>HeyBuds.icns</string>
+	<key>CFBundleIconName</key>
+	<string>HeyBuds</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.heybuds.helper</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>HeySound Helper</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1500</string>
+	<key>HeyBudsSetupVersion</key>
+	<integer>1</integer>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>HeySound Helper 通过蓝牙测试耳机或音箱的连接，并按你的选择验证控制功能。
+
+HeySound Helper uses Bluetooth to test headphones or speakers and verify the controls you select.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>HeyBuds contributors. GPL-3.0-or-later. Includes attributed third-party code.</string>
+</dict>
+</plist>

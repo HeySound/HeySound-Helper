@@ -1,0 +1,82 @@
+name: Build and test Helper
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live_profiles:
+        description: Check both products against their current public GitHub releases
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: helper-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      HEYSOUND_REQUIRE_NATIVE_ICON: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check source, resources and installer recovery
+        run: |
+          sw_vers
+          swift --version
+          test "$(uname -m)" = arm64
+          xcrun --find actool
+          python3 scripts/audit-source.py
+          python3 scripts/test-disk-image.py
+      - name: Test Bluetooth sessions, protocols and setup
+        env:
+          HELPER_LIVE_PROFILES: ${{ inputs.live_profiles && '1' || '0' }}
+        run: swift test --no-parallel
+      - name: Build and verify the standalone app and disk image
+        run: |
+          bash scripts/build.sh release
+          python3 scripts/audit-app.py
+          xcrun swift scripts/test-helper-launch.swift "dist/HeySound Helper.app"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HeySoundHelper-arm64
+          path: dist/HeySoundHelper-arm64.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  macos-26:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: HeySoundHelper-arm64
+          path: dist
+      - name: Launch Helper from the verified disk image on macOS 26
+        env:
+          HEYSOUND_REQUIRE_NATIVE_ICON: "1"
+        run: |
+          sw_vers
+          test "$(uname -m)" = arm64
+          test "$(sw_vers -productVersion | cut -d. -f1)" = 26
+          python3 scripts/audit-app.py --image dist/HeySoundHelper-arm64.dmg
+          PYTHONPATH=scripts python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          from disk_image import mounted
+          with mounted(Path('dist/HeySoundHelper-arm64.dmg')) as volume:
+              subprocess.run(['xcrun', 'swift', 'scripts/test-helper-launch.swift',
+                              volume / 'HeySound Helper.app'], check=True, timeout=90)
+          PY
