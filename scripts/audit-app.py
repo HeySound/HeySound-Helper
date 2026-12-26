@@ -65,6 +65,9 @@ def check_app(app, info):
     files = entries(app)
     resources = app / 'Contents/Resources'
     bundle = resources / 'HeyBuds_HeyBudsProtocol.bundle'
+    metadata = plistlib.loads((bundle / 'Contents/Info.plist').read_bytes())
+    assert metadata['CFBundleIdentifier'] == 'heybuds.HeyBudsProtocol.resources', 'Unexpected device catalog identity'
+    assert metadata['CFBundleName'] == bundle.stem and metadata['CFBundlePackageType'] == 'BNDL'
     actual = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
     expected = info.copy()
     allowed = {

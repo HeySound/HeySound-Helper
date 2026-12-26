@@ -20,9 +20,13 @@ app="$stage/HeySound Helper.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin_dir/HeyBudsHelper" "$app/Contents/MacOS/HeyBudsHelper"
 if [[ "$config" == release ]]; then xcrun strip -S -x "$app/Contents/MacOS/HeyBudsHelper"; fi
-cp -R "$bin_dir/HeyBuds_HeyBudsProtocol.bundle" "$app/Contents/Resources/"
+bundle="$app/Contents/Resources/HeyBuds_HeyBudsProtocol.bundle"
+cp -R "$bin_dir/HeyBuds_HeyBudsProtocol.bundle" "$bundle"
+# SwiftPM derives this identifier from the checkout folder. Keep the one
+# shipped with Helper 1.0 even when the repository or source ZIP is renamed.
+plutil -replace CFBundleIdentifier -string heybuds.HeyBudsProtocol.resources "$bundle/Contents/Info.plist"
 # Keep the source catalogs readable; ship equivalent compact JSON in the app.
-python3 - "$app/Contents/Resources/HeyBuds_HeyBudsProtocol.bundle" <<'PY'
+python3 - "$bundle" <<'PY'
 import json
 import pathlib
 import sys

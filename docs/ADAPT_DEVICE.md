@@ -25,9 +25,14 @@
 
 **随时可以点「停止适配」。** 通过的项目已逐项保存在这台 Mac 上。回到 HeyBuds，选中同一副耳机即可使用。以后打开 Helper 还能继续验证或移除配置。如果在切换后、恢复前停止，请用耳机按键或官方 App 手动恢复，再在 Helper 核对并清除提醒。未完成的项目不会启用。
 
+<details>
+<summary>查看模拟耳机的验证结果示例</summary>
+
 <p align="center"><img src="images/helper-zh.png" width="450" alt="模拟耳机已通过关闭和深度降噪验证，通透仍可继续添加"></p>
 
 上图使用模拟耳机。打勾的「关闭」和「降噪」已保存，通透还可以继续添加。
+
+</details>
 
 ## 耳机可测试的范围
 
@@ -90,9 +95,14 @@ If offline or temporarily rate-limited, try again later. Setup pauses if only a 
 
 **Stop setup** at any time. Verified features are saved individually on this Mac. Select the same headphones in HeyBuds to use them. Return to Helper to add or remove controls. If you stop after a change but before restoration, restore the original setting on your headphones or in the manufacturer’s app, then confirm in Helper to clear the reminder. Unfinished controls stay disabled.
 
+<details>
+<summary>View sample results for simulated headphones</summary>
+
 <p align="center"><img src="images/helper-en.png" width="450" alt="Off and High ANC verified on a simulated headset. Transparency is still available to test."></p>
 
 The example uses simulated headphones. Off and High ANC are saved. Transparency can still be added.
+
+</details>
 
 ### Available headphone tests
 
